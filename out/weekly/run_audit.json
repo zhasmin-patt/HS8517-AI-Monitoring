@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-19",
+  "run": "actual weekly news check with March trade snapshot",
+  "headline_count": 50,
+  "qwen_classified": 31,
+  "category_prefilter": 19,
+  "final_labels": {
+    "irrelevant": 25,
+    "relevant": 25
+  },
+  "model_calls": 13,
+  "input_tokens": 2502,
+  "output_tokens": 144,
+  "per_token_fees_usd": 0,
+  "wall_seconds": 39.012,
+  "quality_note": "No independent ground-truth annotation; reported counts are outputs, not accuracy. The synthetic test is separate."
+}

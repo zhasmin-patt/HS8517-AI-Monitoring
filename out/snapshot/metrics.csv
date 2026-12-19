@@ -1,6 +1,6 @@
-country,month,actual,expected,origin,gap,wape,mom,yoy,fx,growth,change_pp,next3,alerts
-USA,2026-03,14861918017.0,13627587971.558174,2026-02,9.06,10.43,30.82,17.09,0.0,31.07,16.5,41067470031.291504,Within rules
-Saudi Arabia,2026-03,1936978668.562,2136774218.4857016,2026-02,-9.35,22.69,-3.92,102.35,,46.86,-7.12,5987143202.431671,Within rules
-Germany,2026-03,2328775954.983,2513289315.6700068,2026-02,-7.34,8.63,8.23,18.69,,9.22,-8.63,6962539940.833023,Within rules
-United Kingdom,2026-03,1769209505.069,1940652822.122581,2026-02,-8.83,10.09,-3.72,11.14,,-0.84,-10.33,4845987582.050359,"Negative outlook, Growth down >10 pp"
-Malaysia,2026-03,1251114107.805,1106001490.612152,2026-02,13.12,26.19,31.02,89.38,,31.48,5.97,3404267816.8816795,Within rules
+country,news_coverage,fx_source,month,actual,expected,origin,gap,wape,mom,yoy,fx,growth,change_pp,next3,alerts
+USA,Historical replay; live news not requested,USD reference,2026-03,14861918017.0,14770556356.935007,2026-02,0.62,10.43,30.82,17.09,0.0,26.57,3.95,39659085342.467316,Within rules
+Saudi Arabia,Historical replay; live news not requested,Frankfurter v2 (daily mean),2026-03,1936978668.562,2022558194.837115,2026-02,-4.23,22.69,-3.92,102.35,0.0,47.71,-1.02,6021631062.773493,Within rules
+Germany,Historical replay; live news not requested,Frankfurter v2 (daily mean),2026-03,2328775954.983,2458889828.196091,2026-02,-5.29,8.63,8.23,18.69,2.25,10.56,-10.07,7048325497.846777,Growth down >10 pp
+United Kingdom,Historical replay; live news not requested,Frankfurter v2 (daily mean),2026-03,1769209505.069,1853005219.6695511,2026-02,-4.52,10.09,-3.72,11.14,1.79,4.48,-6.64,5105741588.199989,Within rules
+Malaysia,Historical replay; live news not requested,Frankfurter v2 (daily mean),2026-03,1251114107.805,1076742365.6861255,2026-02,16.19,26.19,31.02,89.38,0.85,28.89,0.99,3337254246.3571873,Within rules

@@ -24,6 +24,6 @@ def main():
             writer.writerow([country,title,expected,predicted,predicted==expected])
             print(country,predicted,"expected",expected,title)
     score=sum(x.get("label")==s[2] for x,s in zip(inputs,scenarios))
-    print(f"Qwen smoke test: {score}/{len(scenarios)} scenarios matched. Synthetic inputs are not actual news.")
+    print(f"Qwen-assisted pipeline smoke test: {score}/{len(scenarios)} scenarios matched. Synthetic inputs are not actual news. Product gates and Qwen are both included.")
     if any("label" not in x for x in inputs):raise RuntimeError("Qwen could not classify all scenarios")
 if __name__=="__main__":main()

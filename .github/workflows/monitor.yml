@@ -50,6 +50,7 @@ jobs:
             out/snapshot/
             Q1_check.csv
             Q1_detail.csv
+            Hypotheses_Verified.csv
             out/qwen_test/
             usage.jsonl
           retention-days: 14
@@ -79,6 +80,7 @@ jobs:
           path: |
             out/monthly/
             out/weekly/
+            out/live_sources/
             usage.jsonl
           retention-days: 14
           if-no-files-found: error

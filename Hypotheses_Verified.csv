@@ -1,0 +1,7 @@
+hypothesis,variable_pair,n,rho,p_raw,p_holm,result,basis
+H1,GDP per capita / market size,55,0.28614718614718604,0.03418461951175056,0.13673847804700223,Not supported,Part 2 reported raw values
+H2,Initial market size / CAGR,55,0.07453102453102452,0.5886494095735699,1.0,Not supported,Part 2 reported raw values
+H3,Internet penetration / imports per capita,54,0.6202782542405184,5.657730254756666e-07,3.3946381528539998e-06,Supported,Recomputed from 55-country panel
+H4,Inflation / volatility,54,-0.13283781208309509,0.33828155637154156,1.0,Not supported,Part 2 reported raw values
+H5,Political stability / volatility,55,0.04978354978354983,0.7181380013541729,1.0,Not supported,Part 2 reported raw values
+H6,Urbanisation / imports per capita,55,0.3638528138528139,0.0063197577276927755,0.031598788638463875,Supported,Recomputed from 55-country panel

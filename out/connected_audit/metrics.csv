@@ -1,0 +1,6 @@
+country,news_coverage,fx_source,month,actual,expected,origin,gap,wape,mom,yoy,fx,growth,change_pp,next3,alerts
+USA,10 recent RSS headline(s) archived on 2026-12-19; 4/10 Qwen classified; 10/10 screened,USD reference,2026-09,20665360795.0,20705574409.374027,2026-08,-0.19,10.43,24.29,62.26,0.0,64.16,5.48,73119408571.18591,Within rules
+Saudi Arabia,10 recent RSS headline(s) archived on 2026-12-19; 5/10 Qwen classified; 10/10 screened,Frankfurter v2 (daily mean),2026-04,3037325804.02,2035794957.2356105,2026-03,49.2,22.69,56.81,125.14,0.0,79.18,31.47,7443218049.765749,Forecast gap
+Germany,10 recent RSS headline(s) archived on 2026-12-19; 6/10 Qwen classified; 10/10 screened,Frankfurter v2 (daily mean),2026-09,3302768787.6,2983006848.3672295,2026-08,10.72,8.63,32.76,20.6,0.57,20.83,7.33,11016444808.185331,Forecast gap
+United Kingdom,10 recent RSS headline(s) archived on 2026-12-19; 8/10 Qwen classified; 10/10 screened,Frankfurter v2 (daily mean),2026-09,2709775459.231,2079919507.2974896,2026-08,30.28,10.09,44.25,33.01,0.84,22.41,11.79,7913535896.888105,Forecast gap
+Malaysia,10 recent RSS headline(s) archived on 2026-12-19; 8/10 Qwen classified; 10/10 screened,Frankfurter v2 (daily mean),2026-10,1544295306.77,1611647032.737849,2026-09,-4.18,26.19,8.79,5.47,0.33,44.58,20.37,4699839986.587269,Within rules

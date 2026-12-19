@@ -53,11 +53,14 @@ def run(mode='demo',ai=False):
         check(d)
         d.to_csv('live.tmp',index=False)
         Path('live.tmp').replace(cache)
-    items=news() if mode in ('monthly','weekly') else []
+    items,coverage=news() if mode in ('monthly','weekly') else ([],{n:'Historical replay; live news not requested' for n in markets})
     if ai:
         from qwen_local import load_model
         load_model()  # Fail explicitly if local inference cannot start. No paid fallback.
         label(items)
+    for n in markets:
+        batch=[x for x in items if x['country']==n]
+        if batch: coverage[n]+=f'; {sum(x.get("ai_checked",False) for x in batch)}/{len(batch)} Qwen classified; {sum("label" in x for x in batch)}/{len(batch)} screened'
     back=pd.read_csv('backtest.csv',parse_dates=['target_date','date'])
     base=pd.read_csv('baseline.csv',parse_dates=['target_date','date'])
     panel=features(d)
@@ -102,7 +105,7 @@ def run(mode='demo',ai=False):
         fx=pct(*g.exchange_rate.iloc[-2:].values[::-1])
         gap=pct(y.iloc[-1],ref.forecast)
         alerts=rules(gap,wape(b),gr,delta,fx,any(x.get('label')=='negative-high' and x['country']==n for x in items))
-        row=dict(country=n,month=str(t)[:7],actual=y.iloc[-1],expected=ref.forecast,origin=str(ref.date)[:7],gap=gap,wape=round(wape(b),2),mom=pct(y.iloc[-1],y.iloc[-2]),yoy=pct(y.iloc[-1],y.iloc[-13]),fx=fx,growth=gr,change_pp=delta,next3=future.forecast.sum(),alerts=', '.join(alerts) or 'Within rules',history=list(y.tail(12)),future=list(future.forecast),old=list(prev[prev.target_date.isin(y.tail(12).index)].sort_values('date').drop_duplicates('target_date',keep='last').sort_values('target_date').forecast))
+        row=dict(country=n,news_coverage=coverage[n],fx_source=g.iloc[-1].get('fx_source','Unavailable'),month=str(t)[:7],actual=y.iloc[-1],expected=ref.forecast,origin=str(ref.date)[:7],gap=gap,wape=round(wape(b),2),mom=pct(y.iloc[-1],y.iloc[-2]),yoy=pct(y.iloc[-1],y.iloc[-13]),fx=fx,growth=gr,change_pp=delta,next3=future.forecast.sum(),alerts=', '.join(alerts) or 'Within rules',history=list(y.tail(12)),future=list(future.forecast),old=list(prev[prev.target_date.isin(y.tail(12).index)].sort_values('date').drop_duplicates('target_date',keep='last').sort_values('target_date').forecast))
         rows.append(row)
     data=[{k:v for k,v in r.items() if k not in ['history','old','future']} for r in rows]
     pd.DataFrame(data).to_csv(directory/'metrics.csv',index=False)
