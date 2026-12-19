@@ -1,4 +1,4 @@
-# HS 8517 · Part 4 | Darya Zaytseva
+# HS 8517 · Part 4
 ## GitHub quick start
 
 The repository is private. The historical replay is reproducible without an API key.
@@ -16,10 +16,8 @@ Open [HS8517_Market_Monitor_Qwen.ipynb](HS8517_Market_Monitor_Qwen.ipynb) in Goo
 
 **Live mode is disabled by default.** For a one-off local AI demonstration, run `python -m pip install -r requirements-qwen.txt`, `python qwen_smoke.py` and `python monitor.py snapshot --qwen`. The Qwen weights execute locally inside Python, without an API key or paid API call. On GitHub Actions, choose the manual workflow input `qwen_replay` to test that path. The Monday live schedule remains inactive until the repository variable `LIVE_MONITORING_ENABLED` is set to `true`. Recurring workflows use GitHub Actions minutes and may exceed plan allowances; keep them off for a zero-spend course demo. No emails are sent.
 
-## Как показать работу
+## Просмотр результатов
 Открой out/snapshot/Market_Monitor.html в браузере. Интернет и Python для просмотра не нужны. Сверху показано, насколько декабрьский прогноз совпал с импортом за I квартал 2026 года. Внизу март сравнивается с более свежим прогнозом февраля. Review only оставляет страны, где сработало правило. Раскрой Forecast details and news для просмотра даты прогноза и отдельных месяцев.
-
-На защите сначала покажи Малайзию в квартальной таблице, затем Q1_detail.csv. Январский провал частично компенсировался в марте. Нажми Review only. После добавления архивных валютных курсов предупреждение возникает в Германии: прогноз роста на апрель–июнь сохранился положительным (+10,56% год к году), но снизился на 10,07 процентного пункта к предыдущему трёхмесячному прогнозу. Сравниваются два сдвинутых трёхмесячных периода. Проверь местные заказы перед изменением поставок.
 
 Для запуска на Windows с Python 3.12 распакуй архив и запусти Run_Demo.bat. Первый запуск требует интернета для установки зависимостей. В Colab открой HS8517_Market_Monitor_Qwen.ipynb и выбери «Выполнить все». Данные встроены в блокнот. Part4.ipynb в GitHub содержит тот же проверенный блокнот. Облачная среда временная. Для постоянной работы нужна папка с сохранённым состоянием. Никому не отправляй API-ключ.
 
@@ -67,8 +65,7 @@ At most 50 retrieved headlines (10 per country), with category filtering before 
 - https://docs.github.com/en/billing/reference/actions-runner-pricing (hypothetical over-quota compute estimate).
 - https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF ; https://llama-cpp-python.readthedocs.io/en/latest/ ; https://research.google.com/colaboratory/faq.html (19 December 2026).
 
-## Final audit and presentation
+## Final audit
 - [Audit_Report.md](Audit_Report.md) — requirement checklist, independent checks, tested live-source results and limitations.
-- [Slide_Content_EN.md](Slide_Content_EN.md) and [Speech_EN.txt](Speech_EN.txt) — updated English presentation content.
 - [out/connected_audit/](out/connected_audit/) — December 19 source-cache audit, raw inputs and report; the historical Q1 example is kept separate.
 - For a repeatable connected-source check, install both requirements files and run `python replay_connected_audit.py`. It rebuilds forecasts and runs Qwen on the archived actual source records without making live data requests; writes only to out/connected_replay.

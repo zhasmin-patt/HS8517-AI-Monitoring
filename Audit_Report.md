@@ -9,7 +9,7 @@
 | LLM model and alternatives | Qwen2.5-1.5B-Instruct Q4_K_M, two stages; alternatives 0.5B/7B and paid API considered. Category/risk gates and action whitelist reduce hallucinations. |
 | Production cost | 4 runs/month; max 21 inference calls/run, up to 10,500 input and 1,400 output tokens; $0 inference fees. Hypothetical hosted compute $0.18/month at 30 minutes × $0.006/min if included minutes exhausted; no billing enabled. |
 | Business value | Analyst reviews exceptions before stock/launch decisions; pilot KPIs: review time, false alerts, follow-up decisions. |
-| Submission | Repository code, Colab notebook, README, archived data, HTML reports, English slide content and speech. Consolidate into the team's final 10–15 minute presentation. |
+| Submission | Repository code, Colab notebook, README, archived data, HTML reports and run instructions. |
 
 ## Independent numerical checks
 - The source Excel matches history.csv.gz row-for-row and column-for-column. The 2021–2025 panel has no duplicate market-month keys.
@@ -34,4 +34,4 @@
 - Historical, weekly and connected-source reports are preserved separately. No lecture references remain in the active notebook.
 
 ## Limitations
-Comtrade previews are published aggregates, subject to revisions. Latest trade months differ because the API has gaps; the monitor does not fill missing imports with zero or skip over missing months. FRED was unavailable, so new exchange rates use an alternate reference-rate methodology (Frankfurter). Publication lags and revisions are not simulated in retrospective rolling forecasts; no macro refresh, full re-ranking or causal claim is made. Real news classification still requires independent human-labelled evaluation before production. The automated schedule remains disabled until explicitly opted in to avoid spending; no email is sent automatically. Free Colab resources are not guaranteed. The complete team presentation is not in the supplied archive.
+Comtrade previews are published aggregates, subject to revisions. Latest trade months differ because the API has gaps; the monitor does not fill missing imports with zero or skip over missing months. FRED was unavailable, so new exchange rates use an alternate reference-rate methodology (Frankfurter). Publication lags and revisions are not simulated in retrospective rolling forecasts; no macro refresh, full re-ranking or causal claim is made. Real news classification still requires independent human-labelled evaluation before production. The automated schedule remains disabled until explicitly opted in to avoid spending; no email is sent automatically. Free Colab resources are not guaranteed. 
