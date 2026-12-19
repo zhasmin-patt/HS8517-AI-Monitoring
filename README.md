@@ -10,6 +10,10 @@ The original two large CSV files are stored losslessly as gzip files; run
 3. Run `python monitor.py snapshot`. Open `out/snapshot/Market_Monitor.html`.
 4. On GitHub, open Actions → Market monitoring → Run workflow. Download the historical replay artifact from the completed run.
 
+## Google Colab (one notebook)
+
+Open [HS8517_Market_Monitor.ipynb](HS8517_Market_Monitor.ipynb) in Google Colab. Since this repository is private, either authorize Colab to access it or download the notebook from GitHub and upload it via Colab → File → Upload notebook. Run Runtime → Run all. Data and code are embedded in this single notebook, with full training, validation, dashboard creation and an optional live test. No API key is needed for the default replay.
+
 **Live mode is disabled by default.** The Monday schedule is inactive until you explicitly set the repository Actions variable `LIVE_MONITORING_ENABLED` to `true` in Settings → Secrets and variables → Actions → Variables. To enable AI, additionally create the Actions secret `OPENAI_API_KEY` yourself. Never paste a key into a commit or a chat. Without a key, live mode uses public endpoints and deterministic rules. Optional Actions variables `LABEL_MODEL` and `SUMMARY_MODEL` override model names; verify model availability and pricing before enabling. Live runs save only market observations and forecast vintages to this private repository and reports as short-lived Actions artifacts. No emails are sent. GitHub Actions usage is subject to your account's quota/billing, even without an AI key. Disable scheduled runs if not needed.
 
 ## Как показать работу
@@ -17,7 +21,7 @@ The original two large CSV files are stored losslessly as gzip files; run
 
 На защите сначала покажи Малайзию в квартальной таблице, затем Q1_detail.csv. Январский провал частично компенсировался в марте. Нажми Review only. В Великобритании прогноз роста на апрель–июнь опустился до −0,84% год к году. Изменение к предыдущей оценке составило −10,33 процентного пункта. Сравниваются два сдвинутых трёхмесячных периода. Проверь местные заказы перед изменением поставок.
 
-Для запуска на Windows с Python 3.12 распакуй архив и запусти Run_Demo.bat. Первый запуск требует интернета для установки зависимостей. В Colab открой Part4.ipynb и загрузи архив по запросу. Облачная среда временная. Для постоянной работы нужна папка с сохранённым состоянием. Никому не отправляй API-ключ.
+Для запуска на Windows с Python 3.12 распакуй архив и запусти Run_Demo.bat. Первый запуск требует интернета для установки зависимостей. В Colab открой HS8517_Market_Monitor.ipynb и выбери «Выполнить все». Данные встроены в блокнот. Part4.ipynb оставлен как альтернативный вариант для запуска из ZIP-архива. Облачная среда временная. Для постоянной работы нужна папка с сохранённым состоянием. Никому не отправляй API-ключ.
 
 ## Reproduce the analysis
 Run inside HS8517 with Python 3.12 in a fresh virtual environment. Use python -m pip install -r requirements.txt. Commands in order:
@@ -52,3 +56,4 @@ Budget for 10 headlines per country, 5 batches at 1,000 input and 200 output tok
 - Team, Final Dataset HS8517.xlsx, Part 2 report, Antony's hs8517_forecast_model_colab.ipynb (feature code and grid adapted in model.py), part4_handover.pdf.
 - https://comtradeapi.un.org/public/v1/preview/C/M/HS (19 December 2026). Period YYYYMM, reporter 842/682/276/826/458, flow M, cmdCode 8517, partner 0, partner2 0, customs C00, transport 0. primaryValue in USD. See raw/*.json.
 - https://developers.openai.com/api/docs/pricing (standard short requests, 19 December 2026). Check prices and model access before using.
+
