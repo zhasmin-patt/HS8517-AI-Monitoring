@@ -1,0 +1,78 @@
+name: Market monitoring
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hs8517-monitor
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    if: github.event_name != 'schedule' && (github.event_name == 'push' || vars.LIVE_MONITORING_ENABLED != 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python prepare_data.py
+      - run: python -m unittest -v
+      - run: python monitor.py snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-monitor-historical-replay
+          path: |
+            out/snapshot/
+            Q1_check.csv
+            Q1_detail.csv
+          retention-days: 14
+
+  live:
+    if: github.event_name != 'push' && vars.LIVE_MONITORING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python prepare_data.py
+      - run: python -m unittest -v
+      - name: Run the monitor
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LABEL_MODEL: ${{ vars.LABEL_MODEL || 'gpt-6-luna' }}
+          SUMMARY_MODEL: ${{ vars.SUMMARY_MODEL || 'gpt-6.1-terra' }}
+        run: python scheduled.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-monitor-live
+          path: |
+            out/monthly/
+            out/weekly/
+            usage.jsonl
+          retention-days: 14
+          if-no-files-found: error
+      - name: Persist refreshed market observations and forecast vintages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -f live.csv; then git add live.csv; fi
+          git add vintages/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save monitoring observations and forecast vintages"
+            git push
+          fi
