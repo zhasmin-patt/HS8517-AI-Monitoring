@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.venv/
+history.csv
+snapshot.csv
+live.tmp
+usage.jsonl
+out/monthly/
+out/weekly/

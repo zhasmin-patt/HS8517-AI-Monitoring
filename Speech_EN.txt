@@ -1,0 +1,15 @@
+Slide 1
+
+After selecting our markets, we still need to decide when to review the launch plan. Our monitor follows the United States, Saudi Arabia, Germany and the UK, with Malaysia on a watchlist. Each month, Python compares imports with an earlier forecast and updates the outlook for the next three months. The weekly news step is designed to flag events such as an import restriction. A manager reviews the evidence before changing an order.
+
+Slide 2
+
+Let me show you what a quarterly number can hide. We kept the December forecast fixed and retrieved fifteen monthly observations from UN Comtrade. Across the five markets, weighted absolute percentage error was 7.7 percent. In Malaysia, imports finished the quarter only 2.8 percent below forecast. In January, however, imports were 27.5 percent below forecast. That crossed our review threshold. March imports then exceeded expectations by 24.4 percent. I would check shipment dates and local orders before interpreting the January figure as a lasting drop in demand.
+
+Dashboard demonstration
+
+The table uses December forecasts. The lower section updates the forecast each month. When I select Review only, the UK appears because the projected growth rate for April to June turned negative. These are historical simulations. New currency figures and news were unavailable during the demonstration.
+
+Slide 3
+
+Python calculates every gap. The first language model would classify headlines in five country batches. The second would draft a short note for the expansion manager. With four runs, our estimated token cost is about four cents a month. This excludes infrastructure and subscriptions. We tested the offline calculations and the fallback. We still need a live API test to measure actual cost and check the quality of the summaries. The manager keeps control of inventory and launch decisions.
