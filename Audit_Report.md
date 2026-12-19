@@ -4,10 +4,10 @@
 | Requirement | Evidence |
 |---|---|
 | Connected to Parts 1–3 | Exact 3,300-row source panel (55 markets × 60 months, 28 columns), independent H3 and H6 recomputation, team LightGBM grid and recommended non-hub markets. Malaysia remains a watchlist. |
-| Sequential automated pipeline | Trigger → public source refresh → validation → LightGBM and rules → local Qwen classification and action selection → HTML and email draft. GitHub Actions monthly/weekly schedule is configured, opt-in; the historical manual run works independently. |
+| Sequential automated pipeline | Trigger → public source refresh → validation → LightGBM and rules → local Qwen classification and action selection → HTML and email draft. GitHub Actions monthly/weekly schedule is configured, opt-in; an initial live run automatically bootstraps the monthly cache, and the historical manual run works independently. |
 | Useful managerial output | Actual imports vs earlier forecast, MoM/YoY, next three months, FX, alerts, relevant dated headline links, human-review recommendations. |
 | LLM model and alternatives | Qwen2.5-1.5B-Instruct Q4_K_M, two stages; alternatives 0.5B/7B and paid API considered. Category/risk gates and action whitelist reduce hallucinations. |
-| Production cost | 4 runs/month; max 21 inference calls/run, up to 10,500 input and 1,400 output tokens; $0 inference fees. Hypothetical hosted compute $0.18/month at 30 minutes × $0.006/min if included minutes exhausted; no billing enabled. |
+| Production cost | 4 runs/month; max 21 inference calls/run, estimated 10,500 input and 1,400 output tokens; $0 inference fees. Standard public-repository runner compute is free; hypothetical private-repository over-quota compute $0.18/month at 30 minutes × $0.006/min. |
 | Business value | Analyst reviews exceptions before stock/launch decisions; pilot KPIs: review time, false alerts, follow-up decisions. |
 | Submission | Repository code, Colab notebook, README, archived data, HTML reports and run instructions. |
 
@@ -30,8 +30,8 @@
 
 ## Actual news and software validation
 - Fetched 50 recent RSS headlines on 19 Dec, 31 classified by Qwen and 19 removed by category gate. Final outputs: 25 relevant, 25 irrelevant; no high-risk headline after the evidence gate. These counts are not a real-world accuracy measure.
-- Nine program tests passed, six synthetic headline scenarios matched intended outputs, and every code cell in the updated self-contained notebook executed successfully in an independent Python environment using the downloaded Qwen weights.
+- Eleven program tests (including Qwen initialization fallback and schedule bootstrap) passed, six synthetic headline scenarios matched intended outputs, and the default self-contained notebook workflow was reproduced in an independent Python environment using the verified Qwen weights.
 - Historical, weekly and connected-source reports are preserved separately. No lecture references remain in the active notebook.
 
 ## Limitations
-Comtrade previews are published aggregates, subject to revisions. Latest trade months differ because the API has gaps; the monitor does not fill missing imports with zero or skip over missing months. FRED was unavailable, so new exchange rates use an alternate reference-rate methodology (Frankfurter). Publication lags and revisions are not simulated in retrospective rolling forecasts; no macro refresh, full re-ranking or causal claim is made. Real news classification still requires independent human-labelled evaluation before production. The automated schedule remains disabled until explicitly opted in to avoid spending; no email is sent automatically. Free Colab resources are not guaranteed. 
+Comtrade previews are published aggregates, subject to revisions. Latest trade months differ because the API has gaps; the monitor does not fill missing imports with zero or skip over missing months. FRED was unavailable, so new exchange rates use an alternate reference-rate methodology (Frankfurter). Publication lags and revisions are not simulated in retrospective rolling forecasts; no macro refresh, full re-ranking or causal claim is made. Real news classification still requires independent human-labelled evaluation before production. The automated live schedule remains disabled until explicitly opted in. The numerical report remains available if local Qwen cannot load; no email is sent automatically. Free Colab resources are not guaranteed. 

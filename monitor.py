@@ -43,6 +43,17 @@ def qwen_review(data,items):
     status=f"{len(flagged)} of {len(data)} markets triggered a review rule."
     notes=[f"{r['country']}: {ACTION_TEXT[a]}." for r,a in zip(focus,actions)]
     return status+" "+" ".join(notes)+" This is a draft for human review."
+def enable_ai(requested):
+    if not requested:
+        return False
+    try:
+        from qwen_local import load_model
+        load_model()
+        return True
+    except Exception as exc:
+        print('Local Qwen unavailable; generating a rule-based report:',type(exc).__name__)
+        return False
+
 def run(mode='demo',ai=False):
     cache=Path('live.csv')
     d=pd.read_csv('history.csv' if mode=='demo' else cache if mode!='snapshot' and cache.exists() else 'snapshot.csv')
@@ -54,9 +65,8 @@ def run(mode='demo',ai=False):
         d.to_csv('live.tmp',index=False)
         Path('live.tmp').replace(cache)
     items,coverage=news() if mode in ('monthly','weekly') else ([],{n:'Historical replay; live news not requested' for n in markets})
+    ai=enable_ai(ai)
     if ai:
-        from qwen_local import load_model
-        load_model()  # Fail explicitly if local inference cannot start. No paid fallback.
         label(items)
     for n in markets:
         batch=[x for x in items if x['country']==n]

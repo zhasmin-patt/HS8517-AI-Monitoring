@@ -64,4 +64,16 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(set(h[h.result=="Supported"].index),{"H3","H6"})
         self.assertAlmostEqual(h.loc["H6","rho"],.36385,places=5)
         self.assertAlmostEqual(h.loc["H6","p_holm"],.03160,places=5)
+    def test_qwen_init_fallback(self):
+        with patch('qwen_local.load_model',side_effect=RuntimeError('no model')):
+            self.assertFalse(enable_ai(True))
+        with patch('qwen_local.load_model') as load:
+            self.assertFalse(enable_ai(False))
+            load.assert_not_called()
+            self.assertTrue(enable_ai(True))
+    def test_schedule_initialization(self):
+        from scheduled import select_mode
+        self.assertEqual(select_mode(19,False),'monthly')
+        self.assertEqual(select_mode(3,True),'monthly')
+        self.assertEqual(select_mode(19,True),'weekly')
 if __name__=='__main__':unittest.main()
