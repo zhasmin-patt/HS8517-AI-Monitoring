@@ -11,3 +11,6 @@ live.tmp
 usage.jsonl
 out/monthly/
 out/weekly/
+
+*.gguf
+*.part

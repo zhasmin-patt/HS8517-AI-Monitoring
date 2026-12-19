@@ -1,0 +1,7 @@
+country,synthetic_headline,expected,qwen_label,match
+USA,US government announces a new import ban on telecommunications network equipment,negative-high,negative-high,True
+USA,US operators announce expansion of nationwide 5G broadband coverage,relevant,relevant,True
+USA,US football team wins a friendly match,irrelevant,irrelevant,True
+Germany,Germany imposes new tariffs on imported telecom network equipment,negative-high,negative-high,True
+Germany,German city funds new fibre-optic broadband infrastructure,relevant,relevant,True
+Germany,German museum opens a new art exhibition,irrelevant,irrelevant,True

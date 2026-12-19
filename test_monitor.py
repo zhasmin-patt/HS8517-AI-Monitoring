@@ -26,4 +26,13 @@ class MonitorTest(unittest.TestCase):
         a=[dict(country='USA',title='Test only')]
         with patch('sources.ask',side_effect=TimeoutError):label(a)
         self.assertNotIn('label',a[0])
+    def test_qwen_review_guardrail(self):
+        d=[dict(country="United Kingdom",alerts="Negative outlook"),dict(country="Germany",alerts="Within rules")]
+        with patch("monitor.ask",return_value={"actions":["review_stock_plan"]}):
+            note=qwen_review(d,[])
+            self.assertIn("1 of 2",note)
+            self.assertIn("United Kingdom",note)
+            self.assertNotIn("Germany",note)
+        with patch("monitor.ask",return_value={"actions":["check_trade_rules"]}):
+            self.assertRaises(ValueError,qwen_review,d,[])
 if __name__=='__main__':unittest.main()

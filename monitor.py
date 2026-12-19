@@ -19,6 +19,30 @@ def rules(gap,limit,growth,delta,fx,risk):
     if fx is not None and abs(fx)>5:reasons.append('Currency move')
     if risk:reasons.append('Trade news')
     return reasons
+ACTION_TEXT={"verify_trade_data":"verify customs releases and shipment timing",
+ "check_local_orders":"check distributor orders and local sales",
+ "review_stock_plan":"review planned stock commitments with the manager",
+ "check_currency_moves":"verify exchange rates and hedging assumptions",
+ "check_trade_rules":"verify the original trade-policy source",
+ "routine_monitoring":"continue routine monitoring"}
+def allowed_actions(alerts):
+    if alerts=="Within rules":return ["routine_monitoring"]
+    options=["verify_trade_data","check_local_orders","review_stock_plan"]
+    if "Currency move" in alerts:options.append("check_currency_moves")
+    if "Trade news" in alerts:options.append("check_trade_rules")
+    return options
+def qwen_review(data,items):
+    flagged=[r for r in data if r['alerts']!="Within rules"]
+    focus=flagged if flagged else data
+    evidence=[{"country":r["country"],"alerts":r["alerts"],"allowed_actions":allowed_actions(r["alerts"]),
+      "headlines":[x["title"] for x in items if x.get("label")=="negative-high" and x["country"]==r["country"]][:3]} for r in focus]
+    result=ask('Qwen2.5-1.5B-Instruct','Select exactly one appropriate action per market, in order, from its allowed_actions. Return {"actions":[...]}. Never infer a cause or change the alert status. For a negative outlook, review the stock plan or check local orders.',evidence)
+    actions=result["actions"]
+    if len(actions)!=len(focus):raise ValueError("Wrong action count")
+    if any(a not in e["allowed_actions"] for a,e in zip(actions,evidence)):raise ValueError("Qwen proposed an unsupported action")
+    status=f"{len(flagged)} of {len(data)} markets triggered a review rule."
+    notes=[f"{r['country']}: {ACTION_TEXT[a]}." for r,a in zip(focus,actions)]
+    return status+" "+" ".join(notes)+" This is a draft for human review."
 def run(mode='demo',ai=False):
     cache=Path('live.csv')
     d=pd.read_csv('history.csv' if mode=='demo' else cache if mode!='snapshot' and cache.exists() else 'snapshot.csv')
@@ -30,7 +54,10 @@ def run(mode='demo',ai=False):
         d.to_csv('live.tmp',index=False)
         Path('live.tmp').replace(cache)
     items=news() if mode in ('monthly','weekly') else []
-    if ai:label(items)
+    if ai:
+        from qwen_local import load_model
+        load_model()  # Fail explicitly if local inference cannot start. No paid fallback.
+        label(items)
     back=pd.read_csv('backtest.csv',parse_dates=['target_date','date'])
     base=pd.read_csv('baseline.csv',parse_dates=['target_date','date'])
     panel=features(d)
@@ -83,8 +110,8 @@ def run(mode='demo',ai=False):
     summary=''
     if ai:
         try:
-            summary=ask(os.getenv('SUMMARY_MODEL','gpt-6.1-terra'),'Write a concise English reviewer note for an expansion manager. Return {"note":"..."} under 90 words. Compare actual imports with forecasts. Treat news as unconfirmed. Do not infer causes or invent numbers. Suggest what to check before changing stock. Mention stale dates.',[data,[x for x in items if x.get('label') in ['relevant','negative-high']]])['note']
-        except Exception:print('Summary unavailable')
+            summary=qwen_review(data,items)
+        except Exception as exc:print('Qwen summary unavailable:',type(exc).__name__)
     (directory/'news.json').write_text(json.dumps(items,indent=2))
     from report import render
     render(directory,mode,rows,items,summary)
@@ -92,6 +119,6 @@ def run(mode='demo',ai=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('mode',choices=['demo','monthly','weekly','snapshot'],nargs='?',default='demo')
-    p.add_argument('--ai',action='store_true')
+    p.add_argument('--ai','--qwen',dest='ai',action='store_true',help='Use free local Qwen; install requirements-qwen.txt first')
     a=p.parse_args()
     run(a.mode,a.ai)
