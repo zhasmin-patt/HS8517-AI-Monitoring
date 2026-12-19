@@ -1,4 +1,4 @@
-"""Part 3 feature engineering and parameter grid adapted from Antony's notebook."""
+"""Part 3 feature engineering and parameter grid adapted from the Part 3 notebook."""
 import pandas as pd,numpy as np,lightgbm as lgb
 HORIZONS=[1,2,3]
 VAL_ORIGINS = pd.to_datetime(["2023-12-01", "2024-03-01", "2024-06-01", "2024-09-01"])
